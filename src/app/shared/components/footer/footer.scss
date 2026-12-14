@@ -1,0 +1,13 @@
+  @use 'variables' as *;
+  @use 'functions' as *;
+
+  :host {
+    display: block;
+    width: 100%;
+  }
+
+  .site-footer {
+    width: 100%;
+    min-height: pxToRem(56);
+    background-color: $footer-color;
+  }

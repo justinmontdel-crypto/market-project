@@ -1,0 +1,55 @@
+<section class="cart-page">
+    <a class="cart-page__back-link" routerLink="/">
+        Volver a 'Todos los productos'
+    </a>
+
+    <header class="cart-page__header">
+        <h1>Cesta de la compra</h1>
+        <p class="cart-page__count">
+            {{ totalItems() }} productos en la cesta
+        </p>
+    </header>
+
+    @if (items().length > 0) {
+    <aside class="cart-page__summary" aria-label="Resumen de la compra">
+        <div class="cart-page__summary-row">
+            <span class="cart-page__summary-label">Total de productos:</span>
+            <span class="cart-page__summary-value">{{ totalItems() }}</span>
+        </div>
+
+        <div class="cart-page__summary-row">
+            <span class="cart-page__summary-label">Total (con IVA):</span>
+            <span class="cart-page__summary-value">{{ totalPrice() }} €</span>
+        </div>
+
+        <form class="cart-page__form" (submit)="onCheckout($event)">
+            <label class="cart-page__label" for="cart-email">Email</label>
+            <input id="cart-email" class="cart-page__input" type="email" placeholder="Introduce tu email"
+                [value]="customerEmail()" (input)="onEmailInput($event)" required>
+
+            <button class="cart-page__submit-btn" type="submit">Comprar</button>
+        </form>
+    </aside>
+
+    <ul class="cart-page__list">
+        @for (item of items(); track item.product.id) {
+        <li class="cart-page__item">
+            <img class="cart-page__item-image" [src]="item.product.image" [alt]="item.product.name">
+
+            <div class="cart-page__item-info">
+                <h2 class="cart-page__item-title">{{ item.product.name }}</h2>
+                <p class="cart-page__item-price">
+                    {{ item.product.price }} €
+                </p>
+                <p class="cart-page__item-quantity">Cantidad: {{ item.quantity }}</p>
+                <button class="cart-page__remove-btn" type="button" (click)="onRemoveItem(item.product.id)">Eliminar de la cesta</button>
+            </div>
+        </li>
+        }
+    </ul>
+    } @else {
+        <p class="cart-page__empty">
+            Tu cesta está vacía ahora mismo.
+        </p>
+    }
+</section>

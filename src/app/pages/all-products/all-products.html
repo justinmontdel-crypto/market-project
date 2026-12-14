@@ -1,4 +1,3 @@
-<app-header></app-header>
 <section class="products">
   <h2>Todos los productos</h2>
   <div class="products__filter">
@@ -13,13 +12,13 @@
       @if (totalProducts() === 1) {
       resultado de producto
       } @else {
-      resultados de producto
+      resultados de productos
       }
     </h3>
 
     <div class="products__grid">
       @for (product of filteredProducts(); track product.id) {
-      <product-card [product]="product" class="products__card"></product-card>
+      <product-card [product]="product" class="products__card" (addToCart)="onAddToCart($event)"></product-card>
       }
     </div>
   </div>

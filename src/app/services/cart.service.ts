@@ -1,15 +1,22 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, signal } from '@angular/core';
 import { CartItem } from '../interfaces/cart-item.interface';
 import { Product } from '../interfaces/product.interface';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
+    private readonly storageKey = 'cart_items';
+    private readonly cartItems = signal<CartItem[]>(this.loadCart());
 
-    private readonly cartItems = signal<CartItem[]>([]);
-
+    readonly items = this.cartItems.asReadonly();
     readonly totalItems = computed(() =>
         this.cartItems().reduce((acc, item) => acc + item.quantity, 0)
     );
+
+    constructor() {
+        effect(() => {
+            localStorage.setItem(this.storageKey, JSON.stringify(this.cartItems()));
+        });
+    }
 
     addToCart(product: Product): void {
         this.cartItems.update((items) => {
@@ -25,5 +32,20 @@ export class CartService {
 
             return [...items, { product, quantity: 1 }];
         });
+    }
+
+    removeFromCart(productId: number): void {
+        this.cartItems.update((items) =>
+            items.filter((item) => item.product.id !== productId)
+        );
+    }
+
+    private loadCart(): CartItem[] {
+        try {
+            const saved = localStorage.getItem(this.storageKey);
+            return saved ? (JSON.parse(saved) as CartItem[]) : [];
+        } catch {
+            return [];
+        }
     }
 }

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Product } from '../../interfaces/product.interface';
 
 @Component({
@@ -10,5 +10,10 @@ import { Product } from '../../interfaces/product.interface';
 export class ProductCard {
 
   product = input.required<Product>()
+  addToCart = output<Product>();
+
+  onAddToCart(): void {
+    this.addToCart.emit(this.product());
+  }
 
 }
